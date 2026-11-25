@@ -1,10 +1,23 @@
 .jatekter{
-margin:auto;
-display:grid;
-grid-template-columns: repeat(3, 10vw);
-grid-template-rows: repeat(3, 10vw);
+    justify-content: center;
+    display:grid;
+    grid-template-columns: repeat(3, 10vw);
+    grid-template-rows: repeat(3, 10vw);
+    gap: 10px;
+
 }
+
+.doboz {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: solid 1px black;
+    font-size: 40px;
+
+}
+
 main{
     max-width: 1000px;
     margin:auto;
+    text-align: center;
 }
