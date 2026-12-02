@@ -40,35 +40,41 @@ let lista = [
 
 ];
 
-let user1 =[] ; 
-let user2 =[];
 
 for(let i = 0; i<=9; i++) {
     lista.push(" ");
 } 
 
 function logic(event) {
-    
+    let elemek = document.getElementsByClassName("doboz");
     let id = event.target.id;
     
     if (lista[id] == " ") {
         if (szamlalo % 2 == 0){
                 event.target.textContent = "X";
                 lista[id] = "X";
-                user1.push(id);
+                event.target.classList.add("x");
+                let kovetkezo = document.querySelector("#kovetkezo");
+                kovetkezo.textContent = "O";
+                kovetkezo.classList.replace("x","o");
+                
                 
             } 
         else {
                 event.target.textContent = "O";
                 lista[id] = "O";
-                user2.push(id);
+                event.target.classList.add("o");
+                let kovetkezo = document.querySelector("#kovetkezo");
+                kovetkezo.textContent = "X";
+                kovetkezo.classList.replace("o","x");
+
             }
+    szamlalo++; 
     }
     
     ellenorzes();
 
     
-    szamlalo++; 
 
     
 }
@@ -76,10 +82,76 @@ function logic(event) {
 
 function ellenorzes() {
     for (let i = 0; i < nyeresek.length; i++) {
-        for (let y = 0; y < user1.length; i++) {
-            if (user1[y])
+        let x = 0;
+        let z = 0;
+        
+
+        for (let y = 0; y < 3; y++) {
+            if (lista[nyeresek[i][y]] == "X") {
+                x++;
+            }
+            else if(lista[nyeresek[i][y]] == "O") {
+                z++
+            }
+        }
+        if (x == 3) {
+            console.log("X wins");
+            eredmeny("X nyert.");
+            return;
+        } 
+        else if(z == 3) {
+            console.log("O wins")
+            eredmeny("O nyert.");
+            return;
         }
     }
+    let valos_hossz = 0;
+    for(let b = 0; b<lista.length; b++) {
+            if(lista[b] != " ") {
+                valos_hossz++;
+            }
+        }
+        console.log(valos_hossz)
+
+        if(valos_hossz == 9) {
+            console.log("Draw")
+            eredmeny("Döntetlen.")
+        }
     }
 main();
 
+function eredmeny(winner) {
+    let elemek = document.getElementsByClassName("doboz");
+    for(let i = 0; i < elemek.length; i++) {
+        elemek[i].removeEventListener("click",logic)
+        
+    }
+
+    let article = document.getElementById("artc");
+    article.insertAdjacentHTML("beforeend", `<img id="kep" src="crown.png" alt="korona"> <p id="eredmeny">${winner}</p>`)
+    article.insertAdjacentHTML("beforeend", `<button id="uj">Új játék </button>`)
+
+    let ujjatek = document.getElementById("uj");
+    ujjatek.addEventListener("click", reset)
+
+
+}
+
+function reset() {
+    let jatekter = document.getElementsByClassName("jatekter");
+    jatekter[0].innerHTML = '';
+    szamlalo = 0;
+
+    for(let i=0; i<lista.length; i++) {
+        lista[i] = " ";
+    }
+    document.getElementById("eredmeny").remove();
+    document.getElementById("uj").remove();
+    document.getElementById("kep").remove();
+    let kovetkezo = document.querySelector("#kovetkezo");
+    kovetkezo.textContent = "X";
+    kovetkezo.classList.replace("o","x");
+    init();
+    main();
+
+}

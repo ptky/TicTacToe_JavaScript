@@ -1,18 +1,32 @@
+body {
+    font-family: "Itim", cursive;
+    background-color: black;
+}
+
+h1 {
+    color: white;
+    font-size: 48px;
+}
+
 .jatekter{
     justify-content: center;
     display:grid;
     grid-template-columns: repeat(3, 10vw);
     grid-template-rows: repeat(3, 10vw);
-    gap: 10px;
 
+
+}
+
+p {
+    color: white;
 }
 
 .doboz {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: solid 1px black;
-    font-size: 40px;
+    border: solid 1px rgb(255, 255, 255);
+    font-size: 5vw;
 
 }
 
@@ -21,3 +35,39 @@ main{
     margin:auto;
     text-align: center;
 }
+
+#eredmeny {
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    margin-top: 0px;
+    margin-bottom: 15px;
+    
+}
+
+#uj {
+    padding: 12px;
+    margin-bottom: 20px;
+    font-weight:600;
+    border: none;
+    border-radius: 5px;
+    color: rgb(1, 0, 0);
+}
+
+
+img {
+    /* ez chatgpt mert fogalmam sincs hogy tegyem lejebb */
+    transform: translateY(20px);
+}
+.doboz {
+    color: white;
+}
+
+.x {
+    color: #09C372;
+}
+
+.o {
+    color: #498AFB;
+}
+
