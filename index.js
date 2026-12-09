@@ -1,6 +1,52 @@
 let szamlalo = 0;
 
-let nyeresek = [[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,5,7]]
+let szelesseg = document.getElementById("szelesseg");
+let kimenet_szelesseg = document.getElementById("szelesseg_out");
+
+
+kimenet_szelesseg.innerText = szelesseg.value;
+szelesseg.oninput = function() {
+    kimenet_szelesseg.innerText = szelesseg.value;
+    reset();
+}
+
+
+
+function nyeresekLista(szelesseg) {
+    szelesseg = parseInt(szelesseg,10);
+    let nyeresek = [
+
+    ];
+    
+    for (let i = 1; i < szelesseg+1; i++)
+    {
+        let oszlop = [];
+        let sor = [];
+
+        for(let y = 0; y < szelesseg; y++) {
+           oszlop.push(y*szelesseg+i);
+           sor.push(((i-1) * szelesseg + y)+1);
+
+    }  
+    nyeresek.push(oszlop);
+    nyeresek.push(sor);
+    } 
+    let atlo1 = [];
+    let atlo2 = [];
+
+    for (let y = 0; y<szelesseg; y++) {
+
+        atlo1.push(szelesseg*y + y+1);
+        atlo2.push(szelesseg * y +  (szelesseg-y));
+    }
+
+    
+    nyeresek.push(atlo1);
+    nyeresek.push(atlo2);
+    
+   console.log(nyeresek)
+   return nyeresek;
+}
 
 
 function init() {
@@ -20,6 +66,7 @@ function init() {
             `;
     jatekter[0].insertAdjacentHTML("beforeend", htmlKod);
     
+    let szelesseg = document.getElementById("szelesseg_out").innerText;
 }
 
 init();
@@ -71,8 +118,8 @@ function logic(event) {
             }
     szamlalo++; 
     }
-    
-    ellenorzes();
+    nyeresek = nyeresekLista(szelesseg.value);
+    ellenorzes(nyeresek);
 
     
 
@@ -80,7 +127,7 @@ function logic(event) {
 }
 
 
-function ellenorzes() {
+function ellenorzes(nyeresek) {
     for (let i = 0; i < nyeresek.length; i++) {
         let x = 0;
         let z = 0;
@@ -139,6 +186,7 @@ function eredmeny(winner) {
 
 function reset() {
     let jatekter = document.getElementsByClassName("jatekter");
+    nyeresekLista(szelesseg.value);
     jatekter[0].innerHTML = '';
     szamlalo = 0;
 
