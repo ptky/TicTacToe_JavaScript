@@ -1,3 +1,7 @@
+:root {
+    --tabla-meret: 3;
+}
+
 body {
     font-family: "Itim", cursive;
     background-color: black;
@@ -11,8 +15,8 @@ h1 {
 .jatekter{
     justify-content: center;
     display:grid;
-    grid-template-columns: repeat(3, 10vw);
-    grid-template-rows: repeat(3, 10vw);
+    grid-template-columns: repeat(var(--tabla-meret), 10vw);
+    grid-template-rows: repeat(var(--tabla-meret), 10vw);
 
 
 }

@@ -1,12 +1,17 @@
 let szamlalo = 0;
+  let lista = [
 
+        ];
 let szelesseg = document.getElementById("szelesseg");
 let kimenet_szelesseg = document.getElementById("szelesseg_out");
+let szelesseg_ertek = Number(szelesseg.value);
+
 
 
 kimenet_szelesseg.innerText = szelesseg.value;
 szelesseg.oninput = function() {
-    kimenet_szelesseg.innerText = szelesseg.value;
+    szelesseg_ertek = Number(szelesseg.value);
+    kimenet_szelesseg.innerText = szelesseg_ertek;
     reset();
 }
 
@@ -50,23 +55,28 @@ function nyeresekLista(szelesseg) {
 
 
 function init() {
-    let jatekter = document.getElementsByClassName("jatekter");
     
-    let htmlKod = `
-            <div class="doboz" id="1"></div>
-            <div class="doboz" id="2"></div>
-            <div class="doboz" id="3"></div>
-            <div class="doboz" id="4"></div>
-            <div class="doboz" id="5"></div>
-            <div class="doboz" id="6"></div>
-            <div class="doboz" id="7"></div>
-            <div class="doboz" id="8"></div>
-            <div class="doboz" id="9"></div>
-        </div>
-            `;
+    let jatekter = document.getElementsByClassName("jatekter");
+    let osszesen = szelesseg_ertek*szelesseg_ertek;
+
+    for(let i = 0; i<=(osszesen); i++) {
+            lista.push(" ");
+        } 
+    
+    let htmlKod = ``;
+
+    for(let i = 0; i < osszesen; i++) {
+        htmlKod += `<div class="doboz" id="${i+1}"></div>`
+
+    }
+
+    jatekter[0].style.setProperty("--tabla-meret",szelesseg_ertek)
     jatekter[0].insertAdjacentHTML("beforeend", htmlKod);
     
     let szelesseg = document.getElementById("szelesseg_out").innerText;
+        
+
+        
 }
 
 init();
@@ -75,7 +85,7 @@ init();
 function main() {
 
     let elemek = document.getElementsByClassName("doboz");
-
+    console.log(elemek.length)
 
     for(let i = 0; i < elemek.length; i++) {
         elemek[i].addEventListener("click",logic)
@@ -83,17 +93,9 @@ function main() {
     }
 }
 
-let lista = [
 
-];
-
-
-for(let i = 0; i<=9; i++) {
-    lista.push(" ");
-} 
 
 function logic(event) {
-    let elemek = document.getElementsByClassName("doboz");
     let id = event.target.id;
     
     if (lista[id] == " ") {
@@ -118,7 +120,7 @@ function logic(event) {
             }
     szamlalo++; 
     }
-    nyeresek = nyeresekLista(szelesseg.value);
+    let nyeresek = nyeresekLista(szelesseg_ertek);
     ellenorzes(nyeresek);
 
     
@@ -132,8 +134,7 @@ function ellenorzes(nyeresek) {
         let x = 0;
         let z = 0;
         
-
-        for (let y = 0; y < 3; y++) {
+        for (let y = 0; y < szelesseg_ertek; y++) {
             if (lista[nyeresek[i][y]] == "X") {
                 x++;
             }
@@ -141,18 +142,19 @@ function ellenorzes(nyeresek) {
                 z++
             }
         }
-        if (x == 3) {
+        if (x == szelesseg_ertek) {
             console.log("X wins");
             eredmeny("X nyert.");
             return;
         } 
-        else if(z == 3) {
+        else if(z == szelesseg_ertek) {
             console.log("O wins")
             eredmeny("O nyert.");
             return;
         }
     }
     let valos_hossz = 0;
+    szelesseg_ertek = Number(szelesseg.value);
     for(let b = 0; b<lista.length; b++) {
             if(lista[b] != " ") {
                 valos_hossz++;
@@ -160,7 +162,7 @@ function ellenorzes(nyeresek) {
         }
         console.log(valos_hossz)
 
-        if(valos_hossz == 9) {
+        if(valos_hossz == (szelesseg_ertek*szelesseg_ertek)) {
             console.log("Draw")
             eredmeny("Döntetlen.")
         }
@@ -185,6 +187,7 @@ function eredmeny(winner) {
 }
 
 function reset() {
+    console.log(lista.length)
     let jatekter = document.getElementsByClassName("jatekter");
     nyeresekLista(szelesseg.value);
     jatekter[0].innerHTML = '';
@@ -193,9 +196,10 @@ function reset() {
     for(let i=0; i<lista.length; i++) {
         lista[i] = " ";
     }
-    document.getElementById("eredmeny").remove();
-    document.getElementById("uj").remove();
-    document.getElementById("kep").remove();
+    document.getElementById("eredmeny")?.remove();
+    lista.length = 0;
+    document.getElementById("uj")?.remove();
+    document.getElementById("kep")?.remove();
     let kovetkezo = document.querySelector("#kovetkezo");
     kovetkezo.textContent = "X";
     kovetkezo.classList.replace("o","x");
